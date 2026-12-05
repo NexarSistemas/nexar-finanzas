@@ -7,6 +7,13 @@ Se utiliza [Versionado Semántico](https://semver.org/lang/es/).
 ---
 ## [Unreleased]
 
+## [1.15.1] - 2026-12-05
+
+### Corregido
+- Los respaldos SQLite incluyen los movimientos confirmados que todavía están en el WAL (#94).
+- El rendimiento de inversiones se muestra como no disponible cuando el costo y la cotización usan monedas distintas y no hay una conversión aplicable. Los totales de valoración incompletos se indican como parciales (#95).
+- El asistente de IA recupera los presupuestos del mes actual y sus gastos por categoría sin errores de consulta (#96).
+
 ## [1.15.0] - 2026-08-12
 
 ### Agregado
