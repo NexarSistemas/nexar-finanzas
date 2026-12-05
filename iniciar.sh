@@ -12,7 +12,7 @@
 set -euo pipefail
  
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP_VERSION="1.15.0"
+APP_VERSION="1.15.1"
 PORT="${PORT:-5000}"
 
 echo ""
