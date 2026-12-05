@@ -219,15 +219,16 @@ def construir_contexto_financiero(db_path: str) -> str:
 
         # Presupuestos del mes
         presupuestos = cur.execute("""
-            SELECT b.category_name, b.amount as limite,
+            SELECT c.name as category_name, b.amount as limite,
                    COALESCE(SUM(t.amount), 0) as gastado
             FROM budgets b
+            JOIN categories c ON c.id = b.category_id
             LEFT JOIN transactions t ON t.category_id = b.category_id
                 AND strftime('%Y-%m', t.date) = ?
                 AND t.type = 'expense'
-            WHERE b.month = ? OR b.month IS NULL
+            WHERE b.year = ? AND b.month = ?
             GROUP BY b.id
-        """, (mes_str, mes_str)).fetchall()
+        """, (mes_str, anio, mes)).fetchall()
 
         ctx_presup = ""
         for p in presupuestos:
