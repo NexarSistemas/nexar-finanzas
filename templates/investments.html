@@ -48,11 +48,11 @@
       </div>
     </div>
   </div>
-  {% if totals.valor_mercado_total %}
+  {% if totals.valor_mercado_total is not none %}
   <div class="col-6 col-md-3">
     <div class="card border-warning">
       <div class="card-body py-2">
-        <div class="text-muted small">Valor a mercado ({{ currency }})</div>
+        <div class="text-muted small">Valor a mercado ({{ currency }}){% if totals.valoracion_parcial %} · Parcial{% endif %}</div>
         <div class="fw-bold text-warning fs-6">${{ "{:,.2f}".format(totals.valor_mercado_total) }}</div>
       </div>
     </div>
@@ -63,7 +63,7 @@
     {% set gt = totals.ganancia_total %}
     <div class="card {% if gt >= 0 %}border-success{% else %}border-danger{% endif %}">
       <div class="card-body py-2">
-        <div class="text-muted small">Ganancia / Pérdida ({{ currency }})</div>
+        <div class="text-muted small">Ganancia / Pérdida ({{ currency }}){% if totals.valoracion_parcial %} · Parcial{% endif %}</div>
         <div class="fw-bold fs-6 {% if gt >= 0 %}text-success{% else %}text-danger{% endif %}">
           {% if gt >= 0 %}▲{% else %}▼{% endif %}
           ${{ "{:,.2f}".format(gt|abs) }}
@@ -109,11 +109,11 @@
           </td>
           <td><span class="badge bg-secondary">{{ pos.asset_type }}</span></td>
           <td class="text-end">{{ "{:,.4f}".format(pos.net_qty) }}</td>
-          <td class="text-end">${{ "{:,.4f}".format(pos.costo_promedio) }}</td>
-          <td class="text-end">${{ "{:,.2f}".format(pos.costo_total) }}</td>
+          <td class="text-end">${{ "{:,.4f}".format(pos.costo_promedio) }} {{ pos.currency }}</td>
+          <td class="text-end">${{ "{:,.2f}".format(pos.costo_total) }} {{ pos.currency }}</td>
           <td class="text-end">
             {% if pos.precio_actual %}
-              <span class="fw-semibold">${{ "{:,.4f}".format(pos.precio_actual) }}</span>
+              <span class="fw-semibold">${{ "{:,.4f}".format(pos.precio_actual) }} {{ pos.precio_moneda }}</span>
               {% if pos.variacion_dia is not none %}
                 <br>
                 <span class="small {% if pos.variacion_dia >= 0 %}text-success{% else %}text-danger{% endif %}">
@@ -155,7 +155,7 @@
                 {% if pos.rendimiento_pct >= 0 %}+{% endif %}{{ "%.2f"|format(pos.rendimiento_pct) }}%
               </span>
             {% else %}
-              <span class="text-muted">—</span>
+              <span class="text-muted small">No disponible</span>
             {% endif %}
           </td>
           <td class="text-center">
