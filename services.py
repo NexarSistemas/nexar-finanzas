@@ -1085,8 +1085,9 @@ def realizar_backup(db_path: str, app_base_dir: str) -> dict:
     Mantiene solo los últimos N archivos según configuración.
     Retorna {'ok': bool, 'archivo': str, 'mensaje': str}
     """
-    import shutil
-    from datetime import datetime
+    from contextlib import closing
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
 
     carpeta_backup = os.path.join(app_base_dir, 'backups')
     os.makedirs(carpeta_backup, exist_ok=True)
@@ -1108,7 +1109,14 @@ def realizar_backup(db_path: str, app_base_dir: str) -> dict:
     destino = os.path.join(carpeta_backup, nombre)
 
     try:
-        shutil.copy2(db_path, destino)
+        origen_uri = f"{Path(db_path).resolve().as_uri()}?mode=ro"
+        # Publicar el archivo solo después de completar y cerrar la copia.
+        with TemporaryDirectory(dir=carpeta_backup) as temporal:
+            copia_temporal = os.path.join(temporal, nombre)
+            with closing(sqlite3.connect(origen_uri, uri=True)) as origen:
+                with closing(sqlite3.connect(copia_temporal)) as copia:
+                    origen.backup(copia)
+            os.replace(copia_temporal, destino)
     except Exception as e:
         return {'ok': False, 'archivo': '', 'mensaje': f'Error al copiar: {e}'}
 
