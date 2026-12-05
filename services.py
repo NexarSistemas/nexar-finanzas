@@ -857,17 +857,16 @@ def get_investment_summary(db_path: str) -> dict:
         precio_actual  = p['precio_actual']
         recuperado     = p['recuperado'] or 0
 
-        # Valor a mercado y ganancia/pérdida no realizada
-        if precio_actual:
+        # Las tasas del panel no definen una conversión para inversiones.
+        tiene_precio = bool(precio_actual)
+        if tiene_precio and p['precio_moneda'] and p['precio_moneda'] == p['currency']:
             valor_mercado  = qty * precio_actual
             ganancia_neta  = valor_mercado - costo_total + recuperado
-            rendimiento_pct = (ganancia_neta / costo_total * 100) if costo_total else 0
-            tiene_precio    = True
+            rendimiento_pct = (ganancia_neta / costo_total * 100) if costo_total else None
         else:
             valor_mercado   = None
             ganancia_neta   = None
             rendimiento_pct = None
-            tiene_precio    = False
 
         p.update({
             'costo_promedio':  round(costo_promedio, 4),
@@ -891,16 +890,15 @@ def get_investment_summary(db_path: str) -> dict:
     # Agregar valor a mercado al total
     totals = {}
     for currency, t in totals_raw.items():
-        valor_mercado_total = sum(
-            p['valor_mercado'] for p in positions
-            if p['currency'] == currency and p['valor_mercado'] is not None
+        posiciones_moneda = [p for p in positions if p['currency'] == currency]
+        valoradas = [p for p in posiciones_moneda if p['valor_mercado'] is not None]
+        t['valor_mercado_total'] = (
+            round(sum(p['valor_mercado'] for p in valoradas), 2) if valoradas else None
         )
-        ganancia_total = sum(
-            p['ganancia_neta'] for p in positions
-            if p['currency'] == currency and p['ganancia_neta'] is not None
+        t['ganancia_total'] = (
+            round(sum(p['ganancia_neta'] for p in valoradas), 2) if valoradas else None
         )
-        t['valor_mercado_total'] = round(valor_mercado_total, 2)
-        t['ganancia_total']      = round(ganancia_total, 2) if ganancia_total else None
+        t['valoracion_parcial'] = len(valoradas) < len(posiciones_moneda)
         totals[currency] = t
 
     # ── Historial completo ─────────────────────────────────────────────────────
