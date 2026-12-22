@@ -94,8 +94,8 @@ then
     exit 1
 fi
 
-if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_ANON_KEY:-}" ] || [ -z "${SECRET_KEY:-}" ]; then
-    echo -e "${RED}[ERROR] Faltan SUPABASE_URL, SUPABASE_ANON_KEY o SECRET_KEY para empaquetar licencias${NC}"
+if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_ANON_KEY:-}" ]; then
+    echo -e "${RED}[ERROR] Faltan SUPABASE_URL o SUPABASE_ANON_KEY para empaquetar licencias${NC}"
     exit 1
 fi
 
@@ -103,7 +103,6 @@ cat > .env.finanzas <<EOF
 LICENSE_PRODUCT=nexar-finanzas
 SUPABASE_URL=${SUPABASE_URL}
 SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
-SECRET_KEY=${SECRET_KEY}
 EOF
 
 echo -e "${GREEN}[OK] Configuracion publica de licencias generada${NC}"

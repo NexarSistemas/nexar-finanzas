@@ -17,7 +17,8 @@ import secrets
 import socket as _socket
 from pathlib import Path
 from flask import Flask, render_template, session, redirect, url_for
-from dotenv import load_dotenv
+from dotenv import dotenv_values, load_dotenv
+from desktop_secret import get_desktop_secret_key
 from update_checker import get_cached_update_info
 
 
@@ -34,14 +35,27 @@ def _resource_base_dir():
 
 
 def _load_environment():
-    bundled_env = _resource_base_dir() / ".env.finanzas"
     runtime_dir = _runtime_base_dir()
-    load_dotenv(bundled_env, override=False)
+    runtime_env = runtime_dir / ".env.finanzas"
+    bundled_env = None
+    if getattr(sys, "frozen", False):
+        bundled_env = _resource_base_dir() / ".env.finanzas"
+        # Older packages may still have a shared key in their bundled resources.
+        for name, value in dotenv_values(bundled_env, encoding="utf-8-sig").items():
+            if name.upper() != "SECRET_KEY" and value is not None:
+                os.environ.setdefault(name, value)
     load_dotenv(runtime_dir / ".env", override=True)
-    load_dotenv(runtime_dir / ".env.finanzas", override=True)
+    if bundled_env is None or runtime_env.resolve() != bundled_env.resolve():
+        load_dotenv(runtime_env, override=True)
 
 
 _load_environment()
+
+SECRET_KEY = os.getenv("SECRET_KEY", "").strip()
+if not SECRET_KEY:
+    if __name__ != "__main__":
+        raise RuntimeError("SECRET_KEY no definida. Configurala en el entorno del servidor.")
+    SECRET_KEY = get_desktop_secret_key()
 
 # ─────────────────────────────────────────────────────────────
 # SISTEMA DE LICENCIAS
@@ -236,11 +250,6 @@ app = Flask(
     template_folder=os.path.join(_INTERNAL_DIR, 'templates'),
     static_folder=os.path.join(_INTERNAL_DIR, 'static'),
 )
-
-SECRET_KEY = os.getenv("SECRET_KEY", "").strip()
-
-if not SECRET_KEY:
-    raise RuntimeError("❌ SECRET_KEY no definida. Configurala en el entorno.")
 
 app.config["SECRET_KEY"] = SECRET_KEY
 

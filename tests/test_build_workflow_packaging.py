@@ -3,6 +3,16 @@ from pathlib import Path
 
 
 class BuildWorkflowPackagingTests(unittest.TestCase):
+    def test_installer_builds_do_not_use_a_shared_flask_key(self):
+        for file in (
+            ".github/workflows/build.yml",
+            "build_scripts_linux/build.sh",
+            "build_scripts_macos/build.sh",
+            "build_scripts_windows/build.ps1",
+        ):
+            with self.subTest(file=file):
+                self.assertNotIn("SECRET_KEY", Path(file).read_text(encoding="utf-8"))
+
     def test_release_version_sources_match(self):
         version = Path("VERSION").read_text(encoding="utf-8").strip()
 

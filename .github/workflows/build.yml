@@ -55,7 +55,6 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     env:
-      SECRET_KEY: ${{ secrets.SECRET_KEY }}
       VERSION: ${{ needs.check.outputs.version }}
     steps:
       - uses: actions/checkout@v4
@@ -63,7 +62,6 @@ jobs:
         env:
           SDK_DEPLOY_KEY: ${{ secrets.NEXAR_LICENCIAS_DEPLOY_KEY }}
         run: |
-          test -n "$SECRET_KEY" || { echo "ERROR: falta SECRET_KEY"; exit 1; }
           test -n "$SDK_DEPLOY_KEY" || { echo "ERROR: falta NEXAR_LICENCIAS_DEPLOY_KEY"; exit 1; }
       - name: Instalar dependencias del sistema
         run: |
@@ -103,7 +101,6 @@ jobs:
     runs-on: windows-latest
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     env:
-      SECRET_KEY: ${{ secrets.SECRET_KEY }}
       VERSION: ${{ needs.check.outputs.version }}
     steps:
       - uses: actions/checkout@v4
@@ -112,7 +109,6 @@ jobs:
         env:
           SDK_DEPLOY_KEY: ${{ secrets.NEXAR_LICENCIAS_DEPLOY_KEY }}
         run: |
-          test -n "$SECRET_KEY" || { echo "ERROR: falta SECRET_KEY"; exit 1; }
           test -n "$SDK_DEPLOY_KEY" || { echo "ERROR: falta NEXAR_LICENCIAS_DEPLOY_KEY"; exit 1; }
       - uses: actions/setup-python@v5
         with:
@@ -155,7 +151,6 @@ jobs:
     runs-on: macos-15-intel
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     env:
-      SECRET_KEY: ${{ secrets.SECRET_KEY }}
       VERSION: ${{ needs.check.outputs.version }}
     steps:
       - uses: actions/checkout@v4
@@ -167,7 +162,6 @@ jobs:
         env:
           SDK_DEPLOY_KEY: ${{ secrets.NEXAR_LICENCIAS_DEPLOY_KEY }}
         run: |
-          test -n "$SECRET_KEY" || { echo "ERROR: falta SECRET_KEY"; exit 1; }
           test -n "$SDK_DEPLOY_KEY" || { echo "ERROR: falta NEXAR_LICENCIAS_DEPLOY_KEY"; exit 1; }
       - uses: actions/setup-python@v5
         with:

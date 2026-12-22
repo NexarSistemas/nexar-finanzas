@@ -70,6 +70,12 @@ sistema elige uno disponible. El puerto real se muestra en la consola al iniciar
 
 En la primera ejecución se te pedirá crear tu usuario administrador.
 
+El arranque de escritorio crea `flask_secret.key` en el directorio de datos
+del usuario si no hay una `SECRET_KEY` configurada. La clave se reutiliza al
+reiniciar y al actualizar. Si se importa `app` como servidor Flask o WSGI,
+se requiere una `SECRET_KEY` explícita en el entorno o en un archivo local
+de configuración.
+
 `requirements.txt` no requiere acceso al repositorio privado del SDK de
 licencias. Los builds oficiales usan `requirements-build.txt`, que agrega
 `nexar_licencias` fijado a una release concreta para empaquetarlo dentro de los
