@@ -21,8 +21,8 @@ python3 -m venv "$VENV_DIR"
 "$VENV_DIR/bin/python" -m pip install --upgrade pip pyinstaller
 "$VENV_DIR/bin/pip" install -r requirements-build.txt
 
-if [[ -z "${SUPABASE_URL:-}" || -z "${SUPABASE_ANON_KEY:-}" || -z "${SECRET_KEY:-}" ]]; then
-  echo "ERROR: faltan SUPABASE_URL, SUPABASE_ANON_KEY o SECRET_KEY"
+if [[ -z "${SUPABASE_URL:-}" || -z "${SUPABASE_ANON_KEY:-}" ]]; then
+  echo "ERROR: faltan SUPABASE_URL o SUPABASE_ANON_KEY"
   exit 1
 fi
 
@@ -30,7 +30,6 @@ cat > .env.finanzas <<EOF
 LICENSE_PRODUCT=nexar-finanzas
 SUPABASE_URL=${SUPABASE_URL}
 SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
-SECRET_KEY=${SECRET_KEY}
 EOF
 
 rm -rf build dist "$OUTPUT_DIR"

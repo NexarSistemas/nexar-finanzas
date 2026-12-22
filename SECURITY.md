@@ -71,7 +71,7 @@ Nexar Finanzas es una aplicación de gestión financiera personal que incluye:
 
 ### 🔑 Configuración sensible
 
-- `SECRET_KEY` (obligatoria desde v1.10.5)  
+- `SECRET_KEY` explícita en modo servidor. En escritorio se usa una clave local por usuario cuando no hay una configurada.
 - Variables de entorno (`.env`)  
 - API Key de IA (Anthropic)  
 
