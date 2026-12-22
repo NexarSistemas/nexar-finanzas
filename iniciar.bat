@@ -1,10 +1,10 @@
 @echo off
 setlocal EnableDelayedExpansion
-title Nexar Finanzas v1.15.1
+title Nexar Finanzas v1.15.2
 
 echo.
 echo ================================================================
-echo   Nexar Finanzas v1.15.1 - Nexar Sistemas
+echo   Nexar Finanzas v1.15.2 - Nexar Sistemas
 echo   Modo Portable
 echo ================================================================
 echo.
