@@ -7,6 +7,13 @@ Se utiliza [Versionado Semántico](https://semver.org/lang/es/).
 ---
 ## [Unreleased]
 
+## [1.15.2] - 2026-12-22
+
+### Corregido
+- El arranque de escritorio genera y conserva una SECRET_KEY local por instalación; el modo servidor mantiene la configuración explícita.
+- Se elimina la distribución de claves compartidas en los paquetes de escritorio.
+
+
 ## [1.15.1] - 2026-12-05
 
 ### Corregido
